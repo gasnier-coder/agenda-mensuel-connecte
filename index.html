@@ -102,7 +102,7 @@
   </header>
 
   <!-- En-tête des jours de la semaine -->
-  <div class="grid grid-cols-7 gap-1 text-center font-black text-base md:text-lg text-[#FFE600] bg-gray-900 py-1 rounded-lg border border-gray-800 mb-1 shrink-0">
+  <div class="grid grid-cols-7 gap-1 text-center font-black text-base md:text-lg text-black bg-[#888C88] py-1 rounded-lg border border-gray-600 mb-1 shrink-0">
     <div>LUN</div>
     <div>MAR</div>
     <div>MER</div>
@@ -287,15 +287,15 @@
         const dayCell = document.createElement('div');
         dayCell.onclick = () => openDayModal(dateStr, day, holidayName);
         
-        let borderStyle = 'border-gray-800 hover:border-[#00E5FF]';
-        let bgStyle = 'bg-gray-900';
+        let borderStyle = 'border-gray-700 hover:border-[#00E5FF]';
+        let bgStyle = 'bg-[#BDBAB9]';
 
         if (isToday) {
           borderStyle = 'border-[#FF0055]';
-          bgStyle = 'bg-red-950/20';
+          bgStyle = 'bg-[#BDBAB9]';
         } else if (holidayName) {
-          borderStyle = 'border-[#FF77FF]';
-          bgStyle = 'bg-purple-950/30';
+          borderStyle = 'border-[#3DDB3D]';
+          bgStyle = 'bg-[#BDBAB9]';
         }
 
         /* Espacement interne serré pour que tout tienne à 100% de zoom */
@@ -307,25 +307,25 @@
 
         let numberClasses = "text-sm md:text-base font-black leading-none ";
         if (isToday) {
-          numberClasses += "text-[#FF0055] bg-white px-1.5 py-0.5 rounded-md";
+          numberClasses += "text-white bg-[#FF0055] px-1.5 py-0.5 rounded-md";
         } else if (holidayName) {
-          numberClasses += "text-[#FF77FF]";
+          numberClasses += "text-[#15803D]";
         } else {
-          numberClasses += "text-white";
+          numberClasses += "text-black";
         }
 
         headerContainer.innerHTML = `<span class="${numberClasses}">${day}</span>`;
 
         if (holidayName) {
           const holSpan = document.createElement('span');
-          holSpan.className = "text-[9px] font-bold text-[#FF77FF] leading-none uppercase truncate text-right";
+          holSpan.className = "text-[9px] font-extrabold text-[#15803D] leading-none uppercase truncate text-right";
           holSpan.innerText = holidayName;
           headerContainer.appendChild(holSpan);
         }
 
         dayCell.appendChild(headerContainer);
 
-        // Affichage direct des rendez-vous (Heure en rose #FF77FF, Annotation en cyan #00E5FF)
+        // Affichage direct des rendez-vous sur fond #BDBAB9 avec texte foncé/noir
         const dayEvents = events[dateStr] || [];
         if (dayEvents.length > 0) {
           dayEvents.sort((a, b) => a.time.localeCompare(b.time));
@@ -340,15 +340,15 @@
             const formattedTime = evt.time.replace(':', 'h');
 
             evtBlock.innerHTML = `
-              <span class="text-[#FF77FF] font-bold text-[11px] md:text-xs truncate">${formattedTime}</span>
-              <span class="text-[#00E5FF] font-semibold text-[11px] md:text-xs truncate">${evt.title}</span>
+              <span class="text-[#9D174D] font-extrabold text-[11px] md:text-xs truncate">${formattedTime}</span>
+              <span class="text-black font-bold text-[11px] md:text-xs truncate">${evt.title}</span>
             `;
             eventsContainer.appendChild(evtBlock);
           });
 
           if (dayEvents.length > 2) {
             const moreSpan = document.createElement('div');
-            moreSpan.className = "text-[9px] text-gray-400 font-bold italic leading-none";
+            moreSpan.className = "text-[9px] text-gray-800 font-bold italic leading-none";
             moreSpan.innerText = `+${dayEvents.length - 2} autre(s)...`;
             eventsContainer.appendChild(moreSpan);
           }
